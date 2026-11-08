@@ -1,6 +1,6 @@
 {
     "name": "lomi/lomi-sdk",
-    "description": "Payment processing API for francophone West African businesses.",
+    "description": "Payment processing API for businesses across Africa.",
     "keywords": [
         "openapitools",
         "openapi-generator",
