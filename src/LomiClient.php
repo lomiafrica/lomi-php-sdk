@@ -11,6 +11,7 @@ use Lomi\Services\AccountsService;
 use Lomi\Services\ApiKeysService;
 use Lomi\Services\ChargesService;
 use Lomi\Services\CheckoutSessionsService;
+use Lomi\Services\CompanyFormationsService;
 use Lomi\Services\CouponsService;
 use Lomi\Services\CustomersService;
 use Lomi\Services\DisputesService;
@@ -51,6 +52,7 @@ class LomiClient
     public ApiKeysService $apiKeys;
     public ChargesService $charges;
     public CheckoutSessionsService $checkoutSessions;
+    public CompanyFormationsService $companyFormations;
     public CouponsService $coupons;
     public CustomersService $customers;
     public DisputesService $disputes;
@@ -89,19 +91,24 @@ class LomiClient
             $this->baseUrl = 'https://sandbox.api.lomi.africa';
         }
 
-        $this->httpClient = new Client([
+        $clientOptions = [
             'base_uri' => $this->baseUrl,
             'headers' => [
                 'X-API-KEY' => $this->apiKey,
                 'Content-Type' => 'application/json',
             ],
-        ]);
+        ];
+        if (isset($options['handler'])) {
+            $clientOptions['handler'] = $options['handler'];
+        }
+        $this->httpClient = new Client($clientOptions);
 
         $this->account = new AccountService($this);
         $this->accounts = new AccountsService($this);
         $this->apiKeys = new ApiKeysService($this);
         $this->charges = new ChargesService($this);
         $this->checkoutSessions = new CheckoutSessionsService($this);
+        $this->companyFormations = new CompanyFormationsService($this);
         $this->coupons = new CouponsService($this);
         $this->customers = new CustomersService($this);
         $this->disputes = new DisputesService($this);
