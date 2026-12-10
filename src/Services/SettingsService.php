@@ -28,6 +28,17 @@ class SettingsService
 
 
     /**
+     * Lire les réglages du portail client
+     */
+    public function getCustomerPortal(): array
+    {
+        $path = '/settings/customer-portal';
+
+        return $this->client->request('GET', $path);
+    }
+
+
+    /**
      * Lire la vitrine
      */
     public function getStorefront(): array
@@ -44,6 +55,17 @@ class SettingsService
     public function updateCheckout(?array $body = null): array
     {
         $path = '/settings/checkout';
+
+        return $this->client->request('PATCH', $path, ['json' => $body]);
+    }
+
+
+    /**
+     * Mettre à jour les réglages du portail client
+     */
+    public function updateCustomerPortal(?array $body = null): array
+    {
+        $path = '/settings/customer-portal';
 
         return $this->client->request('PATCH', $path, ['json' => $body]);
     }

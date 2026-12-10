@@ -28,6 +28,30 @@ class PayoutMethodsService
 
 
     /**
+     * Delete a payout method
+     */
+    public function delete(string $id): array
+    {
+        $path = '/payout-methods/{id}';
+        $path = str_replace('{id}', $id, $path);
+
+        return $this->client->request('DELETE', $path);
+    }
+
+
+    /**
+     * Retrieve a payout method
+     */
+    public function get(string $id): array
+    {
+        $path = '/payout-methods/{id}';
+        $path = str_replace('{id}', $id, $path);
+
+        return $this->client->request('GET', $path);
+    }
+
+
+    /**
      * List payout methods
      */
     public function list(): array
@@ -35,6 +59,30 @@ class PayoutMethodsService
         $path = '/payout-methods';
 
         return $this->client->request('GET', $path);
+    }
+
+
+    /**
+     * Set the default payout method
+     */
+    public function setDefault(string $id): array
+    {
+        $path = '/payout-methods/{id}/default';
+        $path = str_replace('{id}', $id, $path);
+
+        return $this->client->request('POST', $path);
+    }
+
+
+    /**
+     * Update a payout method
+     */
+    public function update(string $id, ?array $body = null): array
+    {
+        $path = '/payout-methods/{id}';
+        $path = str_replace('{id}', $id, $path);
+
+        return $this->client->request('PATCH', $path, ['json' => $body]);
     }
 
 }
