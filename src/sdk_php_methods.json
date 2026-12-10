@@ -70,7 +70,32 @@
       "listAll",
       "update"
     ],
-    "network": ["createAccountSession", "createLoginLink"],
+    "network": [
+      "activate",
+      "cancelEnrollment",
+      "createAccountSession",
+      "createEnrollment",
+      "createFeeRule",
+      "createLoginLink",
+      "createPayoutMethod",
+      "deletePayoutMethod",
+      "getAccount",
+      "getKyc",
+      "getProfile",
+      "listAccounts",
+      "listEnrollments",
+      "listFeeRules",
+      "listPayoutMethods",
+      "requestLive",
+      "sendEnrollment",
+      "setCapability",
+      "setFeeRule",
+      "setupProfile",
+      "updateAccount",
+      "updateFeeRule",
+      "updateProfile",
+      "uploadDocument"
+    ],
     "organizations": [
       "create",
       "createKey",
@@ -84,7 +109,15 @@
     ],
     "paymentLinks": ["archive", "create", "get", "list", "listAll", "update"],
     "paymentRequests": ["create", "get", "list", "listAll"],
-    "payoutMethods": ["create", "list", "listAll"],
+    "payoutMethods": [
+      "create",
+      "delete",
+      "get",
+      "list",
+      "listAll",
+      "setDefault",
+      "update"
+    ],
     "payouts": ["create", "get", "list", "listAll"],
     "products": [
       "addPrice",
@@ -102,8 +135,10 @@
     "riskAssessments": ["findOne", "listAssessments"],
     "settings": [
       "getCheckout",
+      "getCustomerPortal",
       "getStorefront",
       "updateCheckout",
+      "updateCustomerPortal",
       "updateStorefront"
     ],
     "settlements": [
