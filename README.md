@@ -57,4 +57,4 @@ Calls return arrays. Errors throw `\Lomi\LomiException`.
 
 Docs: https://docs.lomi.africa/build/sdks/php
 
-hello@lomihq.com
+hello@lomi.africa
